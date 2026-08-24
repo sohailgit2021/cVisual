@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink-950: #05070d;
+  --color-ink-900: #080b14;
+  --color-ink-850: #0b0f1a;
+  --color-ink-800: #10151f;
+  --color-ink-700: #171d2b;
+  --color-ink-600: #212a3d;
+
+  --color-exec: #4c8dff;
+  --color-exec-soft: #1b2a47;
+  --color-ok: #35d399;
+  --color-warn: #f5c451;
+  --color-danger: #ff6b6b;
+  --color-scope: #a982ff;
+  --color-memory: #ff9f5a;
+
+  --font-mono: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(1100px 620px at 12% -12%, rgba(76, 141, 255, 0.14), transparent 60%),
+    radial-gradient(900px 520px at 100% 0%, rgba(169, 130, 255, 0.12), transparent 55%),
+    var(--color-ink-950);
+  color: #e6ebf5;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  .glass,
+  .panel {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.045),
+      rgba(255, 255, 255, 0.015)
+    );
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.04) inset,
+      0 18px 40px -24px rgba(0, 0, 0, 0.9);
+    backdrop-filter: blur(14px);
+  }
+
+  .panel {
+    border-radius: 1rem;
+  }
+
+  .panel-title {
+    @apply text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-slate-300;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm font-medium text-slate-200 transition-colors duration-150 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--color-exec)] disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-transparent bg-[color:var(--color-exec)] px-3 py-2 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#5f9bff] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--color-exec)] disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  .mono {
+    font-family: var(--font-mono);
+    font-variant-ligatures: none;
+  }
+}
+
+/* Editor line decorations shared by Monaco and the fallback editor. */
+.cv-current-line {
+  background: linear-gradient(
+    90deg,
+    rgba(76, 141, 255, 0.28),
+    rgba(76, 141, 255, 0.04)
+  );
+  border-left: 2px solid var(--color-exec);
+}
+
+.cv-error-line {
+  background: rgba(255, 107, 107, 0.16);
+  border-left: 2px solid var(--color-danger);
+}
+
+.cv-glyph::before {
+  content: "▶";
+  color: var(--color-exec);
+  font-size: 10px;
+  margin-left: 4px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
